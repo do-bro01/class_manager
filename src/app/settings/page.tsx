@@ -2,11 +2,12 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import Header from "@/components/layout/Header";
 import { createClient } from "@/lib/supabase/server";
-import { updateProfile, changeRole } from "@/lib/actions/settings";
+import { updateProfile } from "@/lib/actions/settings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { User } from "@supabase/supabase-js";
+import { getUserRole } from "@/lib/auth/role";
 
 function getMetadataValue(user: User, key: string) {
   const metadata = user.user_metadata as Record<string, unknown> | undefined;
@@ -21,8 +22,7 @@ export default async function SettingsPage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const role =
-    user.app_metadata?.role ?? getMetadataValue(user, "role") ?? "student";
+  const role = getUserRole(user);
   const name = getMetadataValue(user, "name");
 
   return (
@@ -60,12 +60,10 @@ export default async function SettingsPage() {
           {role === "instructor" ? (
             <p className="text-sm">이미 교수 권한을 보유하고 있습니다.</p>
           ) : (
-            <form action={changeRole} className="space-y-3">
-              <p className="text-sm text-muted-foreground">
-                교수로 신청하면 관리자가 app_metadata에 역할을 부여합니다.
-              </p>
-              <Button type="submit">교수로 신청</Button>
-            </form>
+            <p className="text-sm text-muted-foreground">
+              교수 권한은 관리자가 Supabase에서 app_metadata에 역할을
+              부여해야 생깁니다.
+            </p>
           )}
         </section>
       </main>

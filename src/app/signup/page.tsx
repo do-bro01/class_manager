@@ -128,7 +128,7 @@ export default function SignupPage() {
                       checked={role === "instructor"}
                       onChange={() => setRole("instructor")}
                     />
-                    <span className="text-sm">교수</span>
+                    <span className="text-sm">교수 (관리자 승인 후 적용)</span>
                   </label>
                 </div>
               </div>
