@@ -12,21 +12,3 @@ export async function updateProfile(formData: FormData) {
 
   redirect("/settings");
 }
-
-export async function changeRole() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
-
-  const { error } = await supabase.auth.updateUser({
-    data: { role: "instructor" },
-  });
-
-  if (error) {
-    throw new Error(error.message);
-  }
-
-  redirect("/settings");
-}

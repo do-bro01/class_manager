@@ -48,7 +48,6 @@
    # Supabase
    NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-   SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 
    # 강사 계정 (선택사항)
    INSTRUCTOR_EMAIL=your-email@example.com
@@ -216,7 +215,7 @@ npm run build
 
 2. **Vercel에서 자동 배포**
    - [Vercel Dashboard](https://vercel.com)에서 저장소 연결
-   - 환경 변수 설정 (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` 등)
+   - 환경 변수 설정 (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` 등)
    - 자동 배포 활성화
 
 ### 프로덕션 체크리스트
